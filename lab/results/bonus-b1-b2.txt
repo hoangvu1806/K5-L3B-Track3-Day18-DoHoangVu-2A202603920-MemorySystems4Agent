@@ -1,0 +1,17 @@
+# Bonus B1 (Confidence Threshold) & B2 (Memory Decay) — Controlled Comparison
+
+## B1: Confidence threshold (0.30 vs 0.70) on hedged vs confirmed statements
+- threshold=0.30 | rejected=0 | response=Nơi ở hiện tại: Đà Lạt; Nghề nghiệp hiện tại: data scientist.
+- threshold=0.70 | rejected=2 | response=Nơi ở hiện tại: Huế; Nghề nghiệp hiện tại: backend engineer.
+  rejected_items=[('location', 'Đà Lạt', 0.45), ('profession', 'data scientist', 0.45)]
+
+## B2: Controlled Memory Decay on Standard Benchmark (conversations.json)
+- Advanced (no decay): final_bytes=477, recall=100.00%, prompt_tokens=22103, pruned_events=[]
+- Advanced (half_life=25, pin=name): final_bytes=477, recall=100.00%, prompt_tokens=21912, pruned_events=['profession', 'favorite_drink']
+- Advanced (half_life=12, pin=name): final_bytes=373, recall=89.29%, prompt_tokens=20014, pruned_events=['location', 'profession', 'favorite_drink', 'favorite_food', 'pet', 'interests', 'profession']
+
+| Agent                             |   Agent tokens only |   Prompt tokens processed | Cross-session recall   | Response quality   |   Memory growth (bytes) |   Compactions |
+|-----------------------------------|---------------------|---------------------------|------------------------|--------------------|-------------------------|---------------|
+| Advanced (no decay)               |                2724 |                     22103 | 100.00%                | 5.00/5             |                     477 |             0 |
+| Advanced (half_life=25, pin=name) |                2724 |                     21912 | 100.00%                | 5.00/5             |                     477 |             0 |
+| Advanced (half_life=12, pin=name) |                2665 |                     20014 | 89.29%                 | 4.62/5             |                     373 |             0 |
